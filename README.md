@@ -1,51 +1,214 @@
-# Inffus - Teste para Desenvolvedor Web
+# Rick and Morty
 
-## Objetivo
+Este repositório contém uma aplicação que consome a API pública do Rick and Morty, salva personagens em um banco MySQL usando Laravel e exibe-os em um front-end Next.js.
 
-O objetivo deste repositório é apresentar um teste para a contratação de um desenvolvedor Web. O candidato deverá consumir a API do Rick and Morty e desenvolver uma aplicação que atenda aos seguintes requisitos:
+---
 
-## Requisitos
+## 📋 Sumário
 
-1. **API Laravel**
-  - Desenvolver uma API utilizando Laravel, a API deve consumir os dados da API Rick and Morty e salvar no banco de dados.
-  - Endpoints para consumo dos dados salvos com filtragem e paginação.
+1. [Clone do Repositório](#1-clone-do-repositório)  
+2. [Configuração do Back-end (Laravel)](#2-configuração-do-back-end-laravel)  
+3. [Rodar Migrations e Seeding](#3-rodar-migrations-e-seeding)  
+4. [Testar Endpoints da API](#4-testar-endpoints-da-api-opcional)  
+5. [Configuração do Front-end (Next.js)](#5-configuração-do-front-end-nextjs)  
+6. [Executar a Aplicação Completa](#6-executar-a-aplicação-completa)  
+7. [Estrutura do Projeto](#7-estrutura-do-projeto)  
+8. [Experiência](#8-experiência)
 
-2. **Listagem e Filtragem de Personagens**
-   - Exibir lista de personagens da série Rick and Morty com informações simplificadas de forma páginada.
-   - Implementar filtros (exemplo: nome, status, espécie, gênero, etc.) para facilitar a busca pelos personagens.
-   - Criar uma página dedicada para cada personagem, mostrando informações detalhadas sobre o mesmo.
+---
 
-3. **Tecnologias Utilizadas**
-   - Utilizar ReactJS/NextJS para o Front-End e Laravel para o Back-End.
+## 1. Clone do Repositório
 
-4. **README.MD**
-   - Adicione um readme.md com instruções para configurar e testar o ambiente local.
+Clone via SSH:
 
-## Diferenciais
+```bash
+git clone git@github.com:SpitSmoke/teste-dev.git
+cd teste-dev
+```
 
-Os diferenciais serão levados em consideração, mas não são requisitos da aplicação:
-   - Funcionalidades a mais serão levadas como diferenciais, como por exemplo controle de cache.
-   - TypeScript.
-   - Tailwindcss.
-   - Testes automatizados, tanto para o Laravel quanto para o React.
-   - Banco de dados com MySql.
+Ou, se não tiver chaves SSH:
 
-## Como Submeter o Teste
+```bash
+git clone https://github.com/SpitSmoke/teste-dev.git
+cd teste-dev
+```
 
-1. Faça um fork deste repositório.
-2. Crie uma nova branch para o seu desenvolvimento.
-3. Escreva um readme.md com instruções para configurar e testar o projeto em um ambiente local.
-4. Após concluir o desenvolvimento, crie um pull request com a sua branch.
-5. Prazo é de 72h (3 dias) após o recebimento do teste.
+---
 
-## Recursos Úteis
+## 2. Configuração do Back-end (Laravel)
 
-- [Documentação da API do Rick and Morty](https://rickandmortyapi.com/documentation)
-- [Documentação do ReactJS](https://reactjs.org/docs/getting-started.html)
-- [Documentação do NextJS](https://nextjs.org/docs)
-- [Documentação do TypeScript](https://www.typescriptlang.org/docs/)
-- [Documentação do Laravel](https://laravel.com/)
+Acesse a pasta do back-end:
 
-## Contato
+```bash
+cd backend
+```
 
-Se você tiver alguma dúvida, entre em contato com Suporte através do e-mail suporte@inffus.com.br.
+Instale as dependências PHP:
+
+```bash
+composer install
+```
+
+Copie o arquivo de ambiente e gere uma nova chave:
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Configure o MySQL no `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=rickmorty_test
+DB_USERNAME=root
+DB_PASSWORD=sua_senha
+```
+
+---
+
+## 3. Rodar Migrations e Seeding
+
+Execute as migrations:
+
+```bash
+php artisan migrate
+```
+
+Use o comando customizado:
+
+```bash
+php artisan app:rick-and-morty-sync
+```
+
+Inicie o servidor Laravel:
+
+```bash
+php artisan serve --port=8000
+```
+
+> Depois disso, as tabelas estarão criadas com os personagens e o servidor estará rodando.
+
+---
+
+## 4. Testar Endpoints da API (Opcional)
+
+### Listar personagens (página 1):
+
+```bash
+curl "http://localhost:8000/api/characters?page=1"
+```
+
+### Filtrar por nome e status:
+
+```bash
+curl "http://localhost:8000/api/characters?name=Rick&status=Alive"
+```
+
+### Detalhes de um personagem (ID 1):
+
+```bash
+curl "http://localhost:8000/api/characters/1"
+```
+
+Se tudo retornar JSON com `info` e `results`, o back-end está OK!
+
+---
+
+## 5. Configuração do Front-end (Next.js)
+
+Abra outra aba do terminal e vá até o front-end:
+
+```bash
+cd ../frontend
+```
+
+Instale as dependências:
+
+```bash
+npm install
+# ou
+yarn install
+```
+
+Copie o ambiente:
+
+```bash
+cp .env.local.example .env.local
+```
+
+Ajuste a URL da API no `.env.local`:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000/api
+```
+
+---
+
+## 6. Executar a Aplicação Completa
+
+Inicie o back-end (se não estiver rodando):
+
+```bash
+cd ../backend
+php artisan serve --port=8000
+```
+
+Inicie o front-end:
+
+```bash
+cd ../frontend
+npm run dev
+# ou
+yarn dev
+```
+
+Abra no navegador:
+
+- Front-end: `http://localhost:3000`
+- Acesse filtros e páginas de detalhes.
+
+---
+
+### 💡 macOS: atenção ao endereço
+
+No macOS, o `php artisan serve` pode, em algumas configurações, escutar somente em `127.0.0.1` (IPv4) ou em `::1` (IPv6).
+
+Assim que rodar o comando, veja qual URL é exibida no terminal (ex.: `http://127.0.0.1:8000` ou `http://0.0.0.0:8000`).
+
+Caso apareça um IP diferente de `localhost`, atualize a variável no `.env.local` do front-end:
+
+```env
+NEXT_PUBLIC_API_URL=http://SEU_IP_RETORNADO:8000/api
+```
+
+Depois disso, reinicie o servidor do Next.js para que ele leia o novo `.env.local`.
+
+---
+
+## 7. Estrutura do Projeto
+
+```
+teste-dev/
+├── backend/              # API Laravel
+│   ├── app/
+│   ├── database/         # migrations, seeders
+│   ├── routes/api.php
+│   └── .env.example
+└── frontend/             # Next.js App
+    ├── app/              # App Router
+    ├── components/
+    ├── lib/axios.ts
+    └── .env.local.example
+```
+
+---
+
+## 8. Experiência
+
+Foi incrível desenvolver este projeto!  
+Espero que vocês tenha curtido tanto quanto eu.
+
+E para quem é curioso, tem uma **surpresinha escondida** 😉  
