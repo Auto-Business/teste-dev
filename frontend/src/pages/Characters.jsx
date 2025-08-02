@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react'
-import { getAllCharacters } from '../services/api/charactersApi'
+import { getAllCharacters, importData } from '../services/api/charactersApi'
 import CharacterCard from '../components/CharacterCard'
 import Pagination from '../components/Pagination'
-
+import ImportData from '../components/ImportData'
 
 export default function Characters() {
   const [characters, setCharacters] = useState([])
-  const [loading, setLoading] = useState(true)
+  const [loading, setLoading] = useState(false)
   const [filters, setFilters] = useState({
     name: '',
     status: '',
@@ -15,21 +15,29 @@ export default function Characters() {
   })
   const [page, setPage] = useState(1)
   const [pagesCount, setPagesCount] = useState(1)
+  const [checking, setChecking] = useState(true)
+  const [isEmptyDb, setIsEmptyDb] = useState(false)
 
   const handleChange = (e) => {
     setFilters({ ...filters, [e.target.name]: e.target.value })
   }
 
   const fetchData = async () => {
-    setLoading(true)
     try {
       const res = await getAllCharacters(filters, page)
       setCharacters(res.data.data || res.data)
-      setPagesCount(res.data.last_page || 1) 
+      setPagesCount(res.data.last_page || 1)
+
+      const noFilters = Object.values(filters).every((v) => v === '')
+      if (res.data.data.length === 0 && noFilters && page === 1) {
+        setIsEmptyDb(true)
+      } else {
+        setIsEmptyDb(false)
+      }
     } catch (err) {
       console.error('Erro ao buscar personagens:', err)
     } finally {
-      setLoading(false)
+      setChecking(false)
     }
   }
 
@@ -37,10 +45,27 @@ export default function Characters() {
     fetchData()
   }, [page])
 
+  const handleImport = async () => {
+    setLoading(true)
+    try {
+      await importData()
+      window.location.reload()
+    } catch (err) {
+      console.error('Erro ao importar personagens:', err)
+    } finally {
+      setLoading(false)
+    }
+  }
   const handleFilterSubmit = (e) => {
     e.preventDefault()
     setPage(1) 
     fetchData()
+  }
+
+  if (checking) return null
+
+  if (isEmptyDb) {
+    return <ImportData onImport={handleImport} loading={loading} />
   }
 
   return (

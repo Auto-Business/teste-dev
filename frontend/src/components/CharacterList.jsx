@@ -1,38 +1,51 @@
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from 'react'
+import ImportPrompt from '../components/ImportData'
+import { getAllCharacters, importData } from '../services/api/charactersApi'
 
-function CharacterList({ characters }) {
+const CharacterList = () => {
+  const [characters, setCharacters] = useState([])
+  const [loading, setLoading] = useState(false)
+  const [checking, setChecking] = useState(true)
+
+  const fetchCharacters = async () => {
+    setChecking(true)
+    try {
+      const response = await getAllCharacters()
+      setCharacters(response.data.data || [])
+    } catch (error) {
+      console.error('Erro ao buscar personagens:', error)
+    } finally {
+      setChecking(false)
+    }
+  }
+
+  const handleImport = async () => {
+    setLoading(true)
+    try {
+      await importData()
+      await fetchCharacters()
+    } catch (error) {
+      console.error('Erro ao importar:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  useEffect(() => {
+    fetchCharacters()
+  }, [])
+
+  if (checking) return null;
+
+  if (characters.length === 0) {
+    return <ImportPrompt onImport={handleImport} loading={loading} />;
+  }
+
   return (
-    <div className="min-h-screen bg-gray-100">
-      <div className="container mx-auto px-4 py-8">
-        <h1 className="text-3xl font-bold mb-6 text-center">Personagens</h1>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-          {characters.map(character => (
-            <div
-              key={character.id}
-              className="bg-white rounded-lg shadow hover:shadow-lg transition overflow-hidden"
-            >
-              <img
-                src={character.image}
-                alt={character.name}
-                className="w-full h-48 object-cover"
-              />
-              <div className="p-4">
-                <h2 className="text-xl font-semibold">{character.name}</h2>
-                <p className="text-gray-600 text-sm">Espécie: {character.species}</p>
-                <p className="text-gray-600 text-sm">Status: {character.status}</p>
-                <Link
-                  to={`/character/${character.id}`}
-                  className="text-blue-500 hover:underline text-sm mt-2 inline-block"
-                >
-                  Ver detalhes
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="p-4">
+      <h1 className="text-2xl font-bold mb-4">Personagens</h1>
     </div>
-  );
+  )
 }
 
-export default CharacterList;
+export default CharacterList
