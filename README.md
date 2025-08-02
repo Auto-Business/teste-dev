@@ -165,9 +165,3 @@ src/
 * Certifique-se de que o Laravel está acessível no navegador via `http://127.0.0.1:8000`
 * Caso use WAMP/XAMPP, use o domínio ou porta correspondente no `VITE_API_BASE_URL`
 * Para reiniciar os dados, você pode truncar a tabela `characters` e recarregar via botão de importação no frontend
-
----
-
-## 📄 Licença
-
-MIT
