@@ -16,3 +16,5 @@ use App\Http\Controllers\CharacterController;
 */
 
 Route::get('/import', [CharacterController::class, 'import']);
+Route::get('/list', [CharacterController::class, 'index']);
+Route::get('/character/{external_id}', [CharacterController::class, 'getCharacter']);

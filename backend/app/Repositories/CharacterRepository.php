@@ -17,4 +17,36 @@ class CharacterRepository implements CharacterRepositoryInterface
         );
     }
 
+    public function getAllFiltred(array $filters, int $perPage = 15)
+    {
+        $query = Character::query();
+
+        if (!empty($filters['name'])) {
+            $query->where('name', 'like', '%' . $filters['name'] . '%');
+        }
+
+        if (!empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+
+        if (!empty($filters['type'])) {
+            $query->where('type', 'like', '%' . $filters['type'] . '%');
+        }
+
+        if (!empty($filters['species'])) {
+            $query->where('species', $filters['species']);
+        }
+
+        if (!empty($filters['gender'])) {
+            $query->where('gender', $filters['gender']);
+        }
+
+        return $query->paginate($perPage);
+    }
+
+    public function getCharacter(int $external_id)
+    {
+        return Character::findOrFail($external_id);
+    }
+
 }
