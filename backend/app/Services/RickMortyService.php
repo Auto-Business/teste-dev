@@ -16,7 +16,7 @@ class RickMortyService
 
     public function getCharacterData(string $urlApi = null)
     {
-        $response = Http::get($urlApi ?? "https://rickandmortyapi.com/api/character");
+        $response = Http::get($urlApi ?? env('API_HOST', $urlApi));
 
         if (!$response->successful()) {
             return null;
