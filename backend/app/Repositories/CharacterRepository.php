@@ -3,6 +3,8 @@
 namespace App\Repositories;
 
 use App\Models\Character;
+use Illuminate\Support\Facades\DB;
+use App\Repositories\Interfaces\CharacterRepositoryInterface;
 
 class CharacterRepository implements CharacterRepositoryInterface
 {
