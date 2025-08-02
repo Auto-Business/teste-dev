@@ -1,51 +1,173 @@
-# Inffus - Teste para Desenvolvedor Web
+# Rick & Morty
+Projeto fullstack com backend em Laravel e frontend em React, que permite importar e listar personagens da API pública de Rick and Morty, com filtros e paginação.
 
-## Objetivo
+## Tecnologias utilizadas
 
-O objetivo deste repositório é apresentar um teste para a contratação de um desenvolvedor Web. O candidato deverá consumir a API do Rick and Morty e desenvolver uma aplicação que atenda aos seguintes requisitos:
+* Backend: Laravel 10, PHP 8.x, MySQL
+* Frontend: React 18, Vite, TailwindCSS
+* API externa: [https://rickandmortyapi.com/](https://rickandmortyapi.com/)
 
-## Requisitos
+---
 
-1. **API Laravel**
-  - Desenvolver uma API utilizando Laravel, a API deve consumir os dados da API Rick and Morty e salvar no banco de dados.
-  - Endpoints para consumo dos dados salvos com filtragem e paginação.
+## ⚙️ Requisitos
 
-2. **Listagem e Filtragem de Personagens**
-   - Exibir lista de personagens da série Rick and Morty com informações simplificadas de forma páginada.
-   - Implementar filtros (exemplo: nome, status, espécie, gênero, etc.) para facilitar a busca pelos personagens.
-   - Criar uma página dedicada para cada personagem, mostrando informações detalhadas sobre o mesmo.
+* PHP 8.1+
+* Composer
+* MySQL (ou outro banco compatível)
+* Node.js 18+
+* npm ou yarn
 
-3. **Tecnologias Utilizadas**
-   - Utilizar ReactJS/NextJS para o Front-End e Laravel para o Back-End.
+---
 
-4. **README.MD**
-   - Adicione um readme.md com instruções para configurar e testar o ambiente local.
+## 📆 Backend (Laravel)
 
-## Diferenciais
+### 1. Acesse a pasta do projeto Laravel
 
-Os diferenciais serão levados em consideração, mas não são requisitos da aplicação:
-   - Funcionalidades a mais serão levadas como diferenciais, como por exemplo controle de cache.
-   - TypeScript.
-   - Tailwindcss.
-   - Testes automatizados, tanto para o Laravel quanto para o React.
-   - Banco de dados com MySql.
+```bash
+cd backend
+```
 
-## Como Submeter o Teste
+### 2. Instale as dependências
 
-1. Faça um fork deste repositório.
-2. Crie uma nova branch para o seu desenvolvimento.
-3. Escreva um readme.md com instruções para configurar e testar o projeto em um ambiente local.
-4. Após concluir o desenvolvimento, crie um pull request com a sua branch.
-5. Prazo é de 72h (3 dias) após o recebimento do teste.
+```bash
+composer install
+```
 
-## Recursos Úteis
+### 3. Copie o arquivo de ambiente
 
-- [Documentação da API do Rick and Morty](https://rickandmortyapi.com/documentation)
-- [Documentação do ReactJS](https://reactjs.org/docs/getting-started.html)
-- [Documentação do NextJS](https://nextjs.org/docs)
-- [Documentação do TypeScript](https://www.typescriptlang.org/docs/)
-- [Documentação do Laravel](https://laravel.com/)
+```bash
+cp .env.example .env
+```
 
-## Contato
+### 4. Configure o `.env` o host da API e com seu banco de dados
 
-Se você tiver alguma dúvida, entre em contato com Suporte através do e-mail suporte@inffus.com.br.
+Exemplo:
+
+```dotenv
+API_HOST="https://rickandmortyapi.com/api/character"
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=inffus
+DB_USERNAME=root
+DB_PASSWORD=
+```
+### 5. Crie o schema `inffus` no MySQL manualmente (ou pelo phpMyAdmin ou client MySQL).
+
+### 6. Gere a key da aplicação
+
+```bash
+php artisan key:generate
+```
+
+### 7. Rode as migrations
+
+```bash
+php artisan migrate
+```
+
+### 8. Suba o servidor de desenvolvimento
+
+```bash
+php artisan serve
+```
+
+O backend estará disponível em `http://127.0.0.1:8000`
+
+---
+
+## 💻 Frontend (React + Vite)
+
+### 1. Acesse a pasta do frontend
+
+```bash
+cd frontend
+```
+
+### 2. Instale as dependências
+
+```bash
+npm install
+# ou
+yarn
+```
+
+### 3. Configure a URL da API no `.env`
+
+Crie um arquivo `.env` na pasta `frontend` com:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000/api
+```
+
+### 4. Rode o servidor frontend
+
+```bash
+npm run dev
+# ou
+yarn dev
+```
+
+A interface estará disponível em `http://localhost:5173`
+
+---
+
+## 📌 Funcionalidades
+
+* ✅ Importação automática ou manual de personagens
+* ✅ Filtros por nome, status, gênero e espécie
+* ✅ Paginação
+* ✅ Visualização individual dos personagens
+
+---
+
+## 📁 Estrutura de pastas (Laravel)
+
+```
+app/
+├── Http/
+│   ├── Controllers/
+│   │   └── CharacterController.php
+├── Services/
+│   └── RickMortyService.php
+├── Models/
+│   └── Character.php
+├── Repositories/
+│   ├── Interfaces/
+│   │   └── CharacterRepositoryInterface.php
+│   └── CharacterRepository.php
+routes/
+└── api.php
+```
+
+---
+## 📁 Estrutura de pastas (React)
+
+```
+src/
+├── components/
+│   └── CharacterCard.jsx
+│   └── CharacterList.jsx
+│   └── ImportData.jsx
+│   └── Pagination.jsx
+├── pages/
+│   └── CharacterDetails.jsx
+│   └── Character.jsx
+├── services/
+└── └── characterApi.js
+
+```
+
+---
+## 🛠️ Observações
+
+* Certifique-se de que o Laravel está acessível no navegador via `http://127.0.0.1:8000`
+* Caso use WAMP/XAMPP, use o domínio ou porta correspondente no `VITE_API_BASE_URL`
+* Para reiniciar os dados, você pode truncar a tabela `characters` e recarregar via botão de importação no frontend
+
+---
+
+## 📄 Licença
+
+MIT
