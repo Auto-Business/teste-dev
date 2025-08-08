@@ -1,51 +1,94 @@
-# Inffus - Teste para Desenvolvedor Web
+# Projeto Inffus – Teste Desenvolvedor Web
 
-## Objetivo
+Este repositório contém a implementação do teste para vaga de **Desenvolvedor Web** na Inffus, utilizando **Laravel** (Back‑end) e **Next.js** (Front‑end) para consumir e exibir dados da API Rick & Morty.
 
-O objetivo deste repositório é apresentar um teste para a contratação de um desenvolvedor Web. O candidato deverá consumir a API do Rick and Morty e desenvolver uma aplicação que atenda aos seguintes requisitos:
+---
 
-## Requisitos
+##  Estrutura do Repositório
 
-1. **API Laravel**
-  - Desenvolver uma API utilizando Laravel, a API deve consumir os dados da API Rick and Morty e salvar no banco de dados.
-  - Endpoints para consumo dos dados salvos com filtragem e paginação.
+```
+Inffus Teste/
+├─ backend-laravel/    # API Laravel
+└─ frontend-next/      # App Next.js
+```
 
-2. **Listagem e Filtragem de Personagens**
-   - Exibir lista de personagens da série Rick and Morty com informações simplificadas de forma páginada.
-   - Implementar filtros (exemplo: nome, status, espécie, gênero, etc.) para facilitar a busca pelos personagens.
-   - Criar uma página dedicada para cada personagem, mostrando informações detalhadas sobre o mesmo.
+---
 
-3. **Tecnologias Utilizadas**
-   - Utilizar ReactJS/NextJS para o Front-End e Laravel para o Back-End.
+##  Tecnologias
 
-4. **README.MD**
-   - Adicione um readme.md com instruções para configurar e testar o ambiente local.
+* **Back‑end**: PHP 8+, Laravel 10, MySQL
+* **Front‑end**: Node.js 18+, Next.js 15, React, Tailwind CSS
+* **Ferramentas**: Composer, npm, Git, XAMPP (Apache + MySQL)
 
-## Diferenciais
+---
 
-Os diferenciais serão levados em consideração, mas não são requisitos da aplicação:
-   - Funcionalidades a mais serão levadas como diferenciais, como por exemplo controle de cache.
-   - TypeScript.
-   - Tailwindcss.
-   - Testes automatizados, tanto para o Laravel quanto para o React.
-   - Banco de dados com MySql.
+##  Pré‑requisitos
 
-## Como Submeter o Teste
+* PHP 8.1 ou superior
+* Composer
+* MySQL (via XAMPP ou outro)
+* Node.js (v18+) e npm
+* Git
 
-1. Faça um fork deste repositório.
-2. Crie uma nova branch para o seu desenvolvimento.
-3. Escreva um readme.md com instruções para configurar e testar o projeto em um ambiente local.
-4. Após concluir o desenvolvimento, crie um pull request com a sua branch.
-5. Prazo é de 72h (3 dias) após o recebimento do teste.
+---
 
-## Recursos Úteis
+##  Configuração e Execução
 
-- [Documentação da API do Rick and Morty](https://rickandmortyapi.com/documentation)
-- [Documentação do ReactJS](https://reactjs.org/docs/getting-started.html)
-- [Documentação do NextJS](https://nextjs.org/docs)
-- [Documentação do TypeScript](https://www.typescriptlang.org/docs/)
-- [Documentação do Laravel](https://laravel.com/)
+### 1. Back‑end (Laravel)
 
-## Contato
+```bash
+# 1. Acesse a pasta do backend
+cd backend-laravel
 
-Se você tiver alguma dúvida, entre em contato com Suporte através do e-mail suporte@inffus.com.br.
+# 2. Instale dependências
+composer install
+
+# 3. Copie e configure o .env
+cp .env.example .env
+# Ajuste as variáveis DB_* para apontar ao seu MySQL
+
+# 4. Gere a chave de aplicação
+php artisan key:generate
+
+# 5. Rode migrations
+php artisan migrate
+
+# 6. Inicie o servidor
+php artisan serve
+# API disponível em http://localhost:8000/api/characters
+```
+
+### 2. Front‑end (Next.js)
+
+```bash
+# 1. Acesse a pasta do frontend
+cd frontend-next
+
+# 2. Copie e configure as variáveis de ambiente
+cp .env.example .env.local
+# Defina:
+# NEXT_PUBLIC_API_URL=http://localhost:8000/api
+
+# 3. Instale dependências
+npm install
+
+# 4. Inicie o servidor de desenvolvimento
+npm run dev
+# App disponível em http://localhost:3000/characters
+```
+
+---
+
+## 🔍 Testando a API Manualmente
+
+1. Liste todos os personagens (paginado):
+
+   ```
+   GET http://localhost:8000/api/characters
+   ```
+
+2. Aplique filtros e paginação:
+
+   ```
+   GET http://localhost:8000/api/characters?name=rick&status=alive&species=Human&page=2&per_page=5
+   ```
